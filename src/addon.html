@@ -1,0 +1,224 @@
+<style>
+#menu{position:fixed;top:6px;left:8px;z-index:12;border:2px solid #3E3A39;border-radius:10px;background:#fff;font-size:18px;padding:2px 10px}header{padding-left:60px}
+#side{position:fixed;top:0;bottom:0;left:0;width:272px;background:#FFFCF6;border-right:3px solid #3E3A39;border-radius:0 24px 24px 0;z-index:11;padding:58px 14px 14px;overflow:auto;transform:translateX(-105%);transition:transform .25s}#side.open{transform:none}
+#shade{position:fixed;inset:0;background:#3E3A3966;z-index:10;opacity:0;pointer-events:none;transition:opacity .25s}#side.open~*{}body.nav #shade{opacity:1;pointer-events:auto}
+.brand{text-align:center;margin-bottom:16px}.brand svg{width:100%;border:3px solid #3E3A39;border-radius:16px;display:block;margin-bottom:8px}.brand b{font-size:21px;display:block}.brand small{color:#776f6c;font-size:12px}
+#side button{display:flex;gap:12px;align-items:center;width:100%;margin-bottom:10px;text-align:left;border:2px solid #3E3A39;border-radius:16px;padding:8px 10px;background:#fff;transition:transform .15s}
+#side button:hover{transform:translateX(4px)}#side button.on{background:#FDF0CC;border-width:3px;box-shadow:3px 3px 0 #3E3A39}
+.nic{flex:none;width:44px;height:44px;border:2px solid #3E3A39;border-radius:50%;display:flex;align-items:center;justify-content:center}.nic svg{width:28px;height:28px}
+#side button b{display:block;font-size:15px}#side button small{display:block;font-size:11px;color:#776f6c}
+#libtools{display:none;gap:6px;align-items:center;flex-wrap:wrap}#libtools input,#libtools select{font:inherit;border:2px solid #3E3A39;border-radius:20px;padding:1px 10px;background:#fff}
+#liblist{display:none}body.lib #liblist,body.lib #libtools{display:flex}body.lib #liblist{display:block}body.lib #t,body.lib #f,body.lib header label{display:none}
+.li{display:grid;grid-template-columns:50px 1fr 150px;gap:8px;align-items:center;padding:7px 10px;border-bottom:1px solid #ddd;cursor:pointer}
+.li.on{background:#FDF0CC;border-top:3px solid #3E3A39;border-bottom:3px solid #3E3A39}.li b{font-size:14px}.li small{display:block;color:#776f6c;font-size:11px}.li .r{text-align:right}.li .chip{font-size:11px}
+.up{border:3px solid #3E3A39;border-radius:16px;margin:8px 0;overflow:hidden;background:#fff}.up header{all:unset;display:flex;justify-content:space-between;align-items:center;background:#F6D27A;padding:5px 12px;border-bottom:3px solid #3E3A39;font-weight:700}
+.up .d{border:0;padding:8px 12px}.up p{margin:3px 0 2px;font-size:13px;line-height:1.6}
+.go{display:inline-block;margin-top:10px;border:2px solid #3E3A39;border-radius:20px;padding:3px 16px;color:#3E3A39;text-decoration:none;background:#A8D3E6}
+.mx{table-layout:fixed;font-size:12px}.mx th{background:#FFFCF6;top:0;padding:6px 4px;border:1px solid #ccc}.mx tbody th{position:static;width:74px}.mx thead th:first-child{width:74px}
+.mx td{border:1px solid #ddd;vertical-align:top;text-align:left;padding:4px}.m{display:block;border:1.5px solid #3E3A39;border-radius:10px;padding:2px 6px;margin-bottom:4px;cursor:pointer;line-height:1.4}.m svg{vertical-align:-2px}.m.on{outline:3px solid #3E3A39;font-weight:700}
+.ph{margin:0 0 10px;position:relative}.ph img{display:block;width:100%;height:230px;object-fit:cover;border:3px solid #3E3A39;border-radius:16px}.ph div{position:absolute;left:10px;top:190px}.ph figcaption{font-size:10px;color:#776f6c;margin-top:2px}.ph figcaption a{color:inherit}
+body.lib #detail .go{margin-top:8px}.d .go{margin-top:5px;font-size:12px;padding:0 10px}
+#right{position:relative}#zoom{display:none;position:absolute;right:8px;top:8px;gap:5px}body.lib #zoom{display:flex}#zoom button{min-width:34px;font-size:15px}
+body.lib #map{cursor:grab;touch-action:none;user-select:none}
+@media (max-width:900px){
+ body{display:flex;flex-direction:column;height:auto;min-height:100vh}
+ header h1{font-size:15px}#legend{margin-left:0;font-size:11px}
+ #right{order:1}#left{order:2;border-right:0;border-top:3px solid #3E3A39;overflow-x:auto;max-height:70vh}
+ #map{height:50vh;flex:none}#detail{max-height:none;overflow:visible}
+ #t{min-width:760px}.stats{grid-template-columns:repeat(3,1fr)}.mx{min-width:640px}
+}
+#back{display:none}
+@media (max-width:700px){
+ body{display:block}header{position:sticky;top:0;z-index:5;background:#FFFCF6}#legend{display:none}
+ #left{max-height:none;overflow:visible;border:0}
+ #right{display:none}body.open #right{display:flex;position:fixed;inset:0;z-index:10;background:#FFFCF6;overflow:auto}
+ #map{height:40vh;flex:none}#detail{overflow:visible;padding-bottom:40px}
+ body.open #back{display:block;position:fixed;left:8px;top:8px;z-index:13;border:2px solid #3E3A39;border-radius:20px;background:#F6D27A;padding:4px 14px;font:inherit}
+ body.open #menu{display:none}
+ #t,#t tbody{display:block;min-width:0}#t thead{display:none}
+ #t tr.g,#t tr.g td{display:block;position:static}
+ #t tr[data-id]{display:grid;grid-template-columns:repeat(8,1fr);border:2px solid #3E3A39;border-radius:14px;margin:8px;overflow:hidden;background:#fff}
+ #t tr[data-id] td{border:0;min-width:0}#t td.ver{grid-column:1/-1;padding:6px 10px}#t td.day{padding:4px 0}#t td.day span{display:none}
+ #t tr[data-id] td:nth-child(10),#t tr[data-id] td:nth-child(11){grid-column:span 2;font-size:12px}#t tr[data-id] td:nth-child(12){grid-column:span 4;font-size:12px}
+ #t td:nth-child(10)::before{content:"大景 "}#t td:nth-child(11)::before{content:"⚠️ "}#t td:nth-child(12)::before{content:"2 人 €"}
+ #t tr.on td{border:0}
+ .mx,.mx tbody,.mx tr,.mx td,.mx tbody th{display:block;width:auto!important;min-width:0}.mx thead{display:none}
+ .mx tbody th{background:#3E3A39;color:#FFFCF6;text-align:left}.mx td:empty{display:none}.mx td::before{content:attr(data-col);display:block;font-size:11px;color:#776f6c}
+ .mx .m{display:inline-block;margin-right:4px}
+ .li{grid-template-columns:44px 1fr auto}.hero h2{font-size:20px}.ph img{height:200px}.ph div{top:160px}
+}
+body:not(.lib) #detail .d .nm{cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px}body:not(.lib) #detail .d .nm::after{content:' ›'}
+#pop{width:min(440px,92vw);max-height:86vh;border:3px solid #3E3A39;border-radius:18px;background:#FFFCF6;color:#3E3A39;padding:16px;font-size:14px}#pop::backdrop{background:#3E3A3988}
+#pop .ph img{height:210px}#pop .ph div{top:170px}
+#pop .x{float:right;border:2px solid #3E3A39;border-radius:50%;width:32px;height:32px;padding:0;margin-left:8px}#pop .stats{grid-template-columns:repeat(5,1fr)}#pop h2{font-size:18px}#pop .stat b{font-size:15px}#pop p{line-height:1.7}
+.hl{font-size:20px;margin:12px 0 4px;border-left:8px solid #F2A497;padding-left:10px;line-height:1.35}.st{font-size:15px;line-height:1.8;margin:6px 0}.fact{font-size:12px;color:#776f6c;background:#fff;border:1.5px dashed #bbb;border-radius:12px;padding:8px 12px;line-height:1.7}
+.why{border:3px solid #3E3A39;border-radius:16px;background:#fff;margin:12px 0;overflow:hidden}.why header{all:unset;display:block;background:#F2A497;border-bottom:3px solid #3E3A39;padding:5px 14px;font-weight:700}
+.why p{margin:8px 14px;font-size:15px;line-height:1.75}.why .cost{font-size:13px;color:#776f6c}.chk{margin:0 14px 10px}.chk b{display:block;font-size:12px}.chip.no{color:#aaa;border-color:#ccc}.score{display:block;font-size:10px;color:#a5483a}
+</style>
+<button id="back">← 返回清單</button>
+<button id="menu" aria-label="選單">☰</button>
+<div id="shade"></div><nav id="side"><div class="brand"><svg viewBox="0 0 200 90" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="164" cy="24" r="13" fill="#F6D27A"/><path d="M8 70L60 20l26 30 24-26 50 46z" fill="#A8D3E6"/><path d="M45 35l15-15 14 16-10-4-7 9-5-8zM97 38l13-14 15 14-10-3-6 8-4-7z" fill="#FFFCF6"/><path d="M0 66q50-14 100 0t100-4v24H0z" fill="#B9DAA5"/><path d="M6 80q60-10 100 0t88-2" fill="none" stroke-dasharray="2 9"/></svg><b>冰島 2027</b><small>7/3 – 7/11・兩個人的健行旅行</small></div><button data-v="cmp" class=on><span class="nic" style="background:#A8D3E6"><svg viewBox="0 0 48 48" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M6 12l12-5 12 5 12-5v29l-12 5-12-5-12 5z" fill="#FFFCF6"/><path d="M18 7v29M30 12v29"/><path d="M11 28q8-12 16-4t12-8" stroke="#e0705c" stroke-dasharray="3 5"/></svg></span><span><b>行程比較</b><small>17 版並排挑一版</small></span></button><button data-v="hike"><span class="nic" style="background:#B9DAA5"><svg viewBox="0 0 48 48" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M4 40L19 12l8 13 5-8 12 23z" fill="#c9a27e"/><path d="M14 22l5-10 5 9-5-2z" fill="#FFFCF6"/></svg></span><span><b>全部健行</b><small>120 條・區域 × 距離</small></span></button><button data-v="sight"><span class="nic" style="background:#F6D27A"><svg viewBox="0 0 48 48" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M6 16h9l4-6h10l4 6h9v24H6z" fill="#F2A497"/><circle cx="24" cy="27" r="8" fill="#FFFCF6"/></svg></span><span><b>全部景點</b><small>64 個・區域 × 無聊指數</small></span></button></nav>
+<script>
+(()=>{
+const DATA={hike:__H__,sight:__P__},LINKS=__L__,INTRO=__I__,PHOTO=__PH__,COPY=__CP__,LEAD=__LD__,WHY=__WY__,GOT=__GT__,REC=__RC__;
+infoRec=()=>{const r=REC[cur],d=detail.querySelectorAll(".d")[r.day];d&&d.insertAdjacentHTML("afterend",`<div class="why"><header>🛌 ${r.title}</header><p>${r.why}<br><b>當天車程</b> ${r.drive}</p>${r.rows.map(x=>`<p><b>${x[0]}</b>　${x[1]}</p>`).join("")}</div>`)};
+const PITCH={
+'Stóri-Hrútur':['踩上地球的新皮膚','去 Geldingadalir 看近年噴發留下的黑色熔岩原。路程短、爬升小，適合當加長行程的暖身或收尾。'],
+'Hengill':['走進冒煙的山','地熱白煙從山腰竄出，登上 Skeggi 峰回望西南大地。想再多一座扎實的山，選它。'],
+'Móskarðshnúkar':['淺金色的山脊','Esja 東段的流紋岩峰，顏色和周圍的黑褐山體完全不同，離 Reykjavík 近。'],
+'Kálfstindar':['尖稜上的一天','Laugarvatn 旁的鋸齒山峰，給覺得前面幾天還不夠「尖」的人。'],
+'Kerhólakambur(':['短而陡的告別','6 公里拉高 800 公尺，從 Esja 俯瞰海灣。回程前想流一次汗就選它。'],
+'Kerhólakambur–':['Esja 大環線','把 Esja 的兩個高點串成一圈，看首都與海灣。'],
+'Sveifluháls':['火山脊上的散步','Kleifarvatn 湖旁的尖峰稜線，湖、地熱、火山地形一次收。'],
+'Þórsmörk:Tindfjöll':['加開一天索爾之森','搭高地巴士進冰川環抱的山谷，是加購裡最像「另一趟旅行」的一天。'],
+'Reykjadalur':['把腿泡進河裡','走到溫泉河邊直接下水。連爬多天後的恢復日。'],
+'Skógá':['瀑布一座接一座','沿 Skógá 溪谷往上走，想走多遠就走多遠，累了原路折返。'],
+'Landmannalaugar':['闖一趟彩色高地','赭紅與鵝黃的流紋岩山配黑色熔岩，原行程沒到的招牌景色。'],
+'Ármannsfell':['裂谷上方看下去','在 Þingvellir 旁登高，看兩大板塊之間的大地。'],
+'Akrafjall':['海邊的小山','離首都不遠的獨立山塊，望海、看鳥，輕鬆收尾。']};
+const pitch=n=>PITCH[Object.keys(PITCH).find(k=>n.startsWith(k))]||['多走一條','清單上的另一條路線。'];
+const $=id=>document.getElementById(id);
+const e2=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const chip=(t,c,tip)=>`<span class="chip${tip?' warn':''}" style="background:${c||'#fff'}"${tip?` data-tip="${e2(tip)}"`:''}>${t}</span>`;
+// 加購行程卡
+const info0=info;
+info=function(){
+ info0();
+ const v=V.find(x=>x.id==cur),h=[...detail.querySelectorAll('h3')].pop();if(!h)return;
+ while(h.nextSibling)h.nextSibling.remove();
+ h.textContent='✨ 加購行程：多待幾天';
+ h.insertAdjacentHTML('afterend',`<p class="st">${LEAD[v.id]}</p>`+
+ EXT[v.id].map((e,i)=>{const k=kind(e.n,true),[t,d]=pitch(e.n),price=(v.mode=='四驅'?500:420)*(i+1);
+  return `<div class="up"><header style="background:${['#F2A497','#F6D27A','#efe3d6'][i]}"><span>${['★ 首推','次推','還有餘裕'][i]}｜+${i+1} 天｜${t}</span><span>約 +€${price.toLocaleString()}</span></header><div class="d"><div class="date"><b>第${9+i}天</b><small>7/${11+i}</small></div><div class="ic" style="background:${BG[k]}">${svg(k,30)}</div><div><b class="nm">${e2(e.n)}</b><p>${d}</p>`+
+  chip('↔ '+e.km+' km')+chip('↗ '+e.up+' m')+(e.bus?chip('🚌 高地巴士'):'')+chip(`7/${12+i} 回程`)+`</div></div></div>`}).join('')+`<small>價格為 2 人累計粗估，不含機票改價。</small>`);
+};
+// 第一次來冰島:為什麼選這版
+const SIGHTS=['冰河','瀑布','黑沙海岸','彩色山','熔岩火山','地熱溫泉','高地山谷','大地裂谷'],TOP={F1:'首推',A2:'次推',E1:'四驅首推'};
+const info3=info;
+info=function(){info3();infoRec();const [why,cost]=WHY[cur],got=GOT[cur],at=detail.querySelector('.stats');
+ at.insertAdjacentHTML('beforebegin',`<div class="why"><header>${TOP[cur]?'🏅 第一次來冰島・'+TOP[cur]:'第一次來冰島，為什麼是它'}</header><p>${why}</p><p class="cost"><b>行前須知</b>　${cost}</p><div class="chk"><b>代表景色 ${got.length}/8</b>${SIGHTS.map(k=>`<span class="chip${got.includes(k)?'':' no'}" style="background:${got.includes(k)?'#B9DAA5':'#fff'}">${got.includes(k)?'✓':'✕'} ${k}</span>`).join('')}</div></div>`)};
+const table0=table;
+table=function(){table0();for(const r of t.querySelectorAll('tr[data-id]')){const k=r.dataset.id,c=r.querySelector('.ver');c.insertAdjacentHTML('beforeend',`<span class="score">${TOP[k]?'🏅'+TOP[k]+'・':''}景色 ${GOT[k].length}/8</span>`)}};
+table();
+if(!V.some(v=>v.id==cur))show('F1');else info();
+const story=o=>{const c=COPY[o.name],fact=INTRO[o.name]||o.see||'';
+ return c?`<h3 class="hl">${e2(c.title)}</h3><p class="st">${e2(c.story)}</p>`+(fact?`<p class="fact"><b>小知識</b>　${e2(fact)}</p>`:''):`<p>${e2(fact||'清單還沒有寫簡介。')}</p>`};
+const more=n=>`<a class="go" target="_blank" rel="noopener" href="${e2(LINKS[n]||'https://www.google.com/search?tbm=isch&q='+encodeURIComponent(n+' Iceland'))}">📷 看更多照片</a>`;
+const info1=info;
+info=function(){info1();for(const b of detail.querySelectorAll('.d .nm'))if(LINKS[b.textContent])b.parentNode.insertAdjacentHTML('beforeend','<br>'+more(b.textContent))};
+if(V.some(v=>v.id==cur))info();
+// 全部健行／全部景點：左清單、右地圖+介紹
+const num=s=>parseFloat(String(s).replace(/[^\d.]/g,''))||0;
+const item=(r,view)=>view=='hike'?
+ {name:r[0],region:r[1],grade:r[2],see:r[3],km:r[4],up:r[5],hr:r[6],power:r[7],risk:r[8],road:r[9],why:r[10],co:r[11],kind:kind(r[0],true)}:
+ {name:r[0],region:r[1],type:r[2],stay:r[3],pop:r[4],bore:r[5],tour:r[6]=='TRUE',book:r[7]=='TRUE',road:r[8],see:r[9],why:r[10],co:r[11],kind:kind(r[0]+' '+r[2],false)};
+const ITEMS={hike:DATA.hike.map(r=>item(r,'hike')),sight:DATA.sight.map(r=>item(r,'sight'))};
+for(const l of Object.values(ITEMS))for(const o of l){const m=String(o.co).split(',').map(Number);o.ll=m.length==2&&m[0]?m:null}
+const SORT={hike:[['region','區域'],['km','距離'],['up','爬升'],['risk','危險']],sight:[['region','區域'],['type','類型'],['bore','無聊程度'],['pop','熱門度']]};
+let matrix=true;
+let view='cmp',sel=null,skey='region',dir=1,list=[];
+document.querySelector('header h1').insertAdjacentHTML('afterend','<span id="libtools"><input id="q" placeholder="搜尋"><select id="rg"></select><span id="srt"></span><span id="cnt"></span></span>');
+$('left').insertAdjacentHTML('beforeend','<div id="liblist"></div>');
+const FULL={cx:255,cy:205,w:480};let Z={...FULL};
+function libmap(){
+ const asp=map.clientWidth/map.clientHeight||1.4,w=Math.max(Z.w,Z.w*asp*350/480),h=w/asp,x0=Z.cx-w/2,y0=Z.cy-h/2,u=w/map.clientWidth;
+ let s=`<svg viewBox="${x0} ${y0} ${w} ${h}" width="100%" height="100%" stroke="#3E3A39" stroke-linejoin="round"><path d="${smooth(COAST.map(c=>xy(c[1],c[0])))}" fill="#B9DAA5" stroke-width="${3*u}"/>`;
+ for(const [n,la,lo,rx,ry] of ICE){const [x,y]=xy(la,lo);s+=`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#FFFCF6" stroke="#A8D3E6" stroke-width="${3*u}"/>`}
+ for(const [n,la,lo] of TOWN){const [x,y]=xy(la,lo);s+=`<rect x="${x-3*u}" y="${y-3*u}" width="${6*u}" height="${6*u}" fill="#F6D27A" stroke-width="${1.5*u}"/><text x="${x}" y="${y+13*u}" text-anchor="middle" font-size="${10*u}" fill="#3E3A39" stroke="none">${n}</text>`}
+ list.forEach((o,i)=>{if(!o.ll||o===sel)return;const [x,y]=xy(...o.ll);s+=`<g data-i="${i}" style="cursor:pointer">${icon(o.kind,x,y,u*.85,o.name)}${w<150?`<text x="${x}" y="${y+19*u}" text-anchor="middle" font-size="${10*u}" fill="#3E3A39" stroke="#FFFCF6" stroke-width="${3*u}" paint-order="stroke">${e2(short(o.name))}</text>`:''}</g>`});
+ if(sel&&sel.ll){const [x,y]=xy(...sel.ll);s+=`<circle cx="${x}" cy="${y}" r="${20*u}" fill="#F2A497" stroke-width="${3*u}"/>${icon(sel.kind,x,y,u*1.7)}<text x="${x}" y="${y-27*u}" text-anchor="middle" font-size="${15*u}" font-weight="700" fill="#3E3A39" stroke="#FFFCF6" stroke-width="${4*u}" paint-order="stroke">${e2(short(sel.name))}</text>`}
+ map.innerHTML=s+'</svg>';
+}
+function figure(o){
+ const p=PHOTO[o.name];if(!p)return '';
+ const near=/Krauma|Hvammsvik|Laugarvatn Fontana|Hoffell Hot|Katla 冰洞|Heinabergslón|Silfra/.test(o.name);
+ return `<figure class="ph"><img src="${e2(p.url)}" alt="${e2(o.name)}" onerror="this.parentNode.remove()"><div>${chip(o.kind,BG[o.kind])}${chip(e2(o.region))}${o.pop?chip(e2(o.pop),'#F6D27A'):''}${near?chip('附近景色'):p.note?chip(p.note):''}</div><figcaption>照片：<a href="${e2(p.page)}" target="_blank" rel="noopener">${e2(p.by||'Wikimedia Commons')}</a>・${e2(p.lic)}</figcaption></figure>`;
+}
+function libinfo(){
+ const o=sel;if(!o){detail.innerHTML='<p>沒有符合的項目。</p>';return}
+ const stat=(n,l,c,tip)=>`<div class="stat${tip?' warn':''}" style="background:${c}"${tip?` data-tip="${e2(tip)}"`:''}><b>${e2(n||'—')}</b><small>${l}</small></div>`;
+ const vs=view=='hike'?V.filter(v=>v.names.includes(o.name)):[];
+ detail.innerHTML=`<div class="hero"><span class="badge">${e2(o.region)}</span><h2>${e2(o.name)}</h2></div>${figure(o)}<div class="tags">${chip(o.kind,BG[o.kind])}${view=='hike'?chip(e2(o.grade),'#F6D27A'):chip(e2(o.type),'#F6D27A')}${o.road?chip('🚗 '+e2(o.road)):''}</div><div class="stats">`+
+ (view=='hike'?stat(o.km,'距離 km','#dff1fb')+stat(o.up,'爬升 m','#e2f0d6')+stat(o.hr,'小時(估)','#efe3d6')+stat(o.power,'強度 1-5','#d6f0e8')+stat(o.risk,'危險 ⓘ','#f9dcd4',o.why)+stat(vs.length+' 版','排進行程','#fcefc6')
+  :stat(o.stay,'建議停留','#dff1fb')+stat(o.pop,'熱門度','#e2f0d6')+stat(o.bore,'無聊 1-5 ⓘ','#f9dcd4',o.why)+stat(o.tour?'要':'不用','報團','#efe3d6')+stat(o.book?'要':'不用','預約','#d6f0e8'))+
+ `</div>`+story(o)+more(o.name)+' '+
+ (vs.length?'<p><b>哪幾版有排：</b><br>'+vs.map(v=>`<span class="chip" data-ver="${v.id}" style="cursor:pointer;background:#A8D3E6">${label(v.id)}｜${e2(v.title)}</span>`).join('')+'</p>':'')+
+ (o.ll?'<p><small>地圖位置是估計值，導航前請再確認。</small></p>':'<p><small>這一項沒有座標，地圖上沒畫。</small></p>')+
+ `<a class="go" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.name+' Iceland')}">在 Google 地圖找</a>`;
+}
+function liblist(){
+ const q=$('q').value.trim().toLowerCase(),rg=$('rg').value;
+ list=ITEMS[view].filter(o=>(!rg||o.region==rg)&&(!q||Object.values(o).join(' ').toLowerCase().includes(q)))
+  .sort((a,b)=>dir*(['km','up','bore'].includes(skey)?num(a[skey])-num(b[skey]):(skey=='region'?rank(a.region)-rank(b.region)||(view=='sight'?num(a.bore)-num(b.bore):0):0)||String(a[skey]).localeCompare(String(b[skey]),'zh')));
+ if(!list.includes(sel))sel=list[0]||null;
+ $('cnt').textContent=list.length+' 筆';
+ $('srt').innerHTML=SORT[view].map(([k,l])=>`<button data-s="${k}" class="${skey==k?'on':''}">${l}${skey==k?(dir>0?'▲':'▼'):''}</button> `).join('');
+  {$('srt').insertAdjacentHTML('afterbegin',`<button data-s="mx" class="${matrix?'on':''}">▦ 矩陣</button> `);if(matrix){$('liblist').innerHTML=grid();return}}
+ $('liblist').innerHTML=list.map((o,i)=>`<div class="li${o===sel?' on':''}" data-i="${i}"><div class="ic" style="background:${BG[o.kind]}">${svg(o.kind,30)}</div><div><b>${e2(o.name)}</b><small>${e2(o.region)}｜${e2((COPY[o.name]||{}).title||o.see||o.type||'')}</small>`+
+  (view=='hike'?chip('↔ '+o.km+' km')+chip('↗ '+o.up+' m')+(o.risk=='高'?chip('⚠️ 危險高','#f9dcd4',o.why):''):chip(e2(o.type))+(o.stay?chip('⏱ '+e2(o.stay)):''))+
+  `</div><div class="r">${view=='hike'?chip(e2(o.grade),o.grade=='大景'?'#F6D27A':'#fff'):chip('無聊 '+e2(o.bore),'#fff')}</div></div>`).join('');
+}
+const rank=r=>(['南岸','首都與西南','黃金圈','東南','高地'].indexOf(r)+1)||9;
+function grid(){
+ const hike=view=='hike';
+ const col=hike?o=>{const k=num(o.km);return !k?'?':k<5?'a':k<10?'b':k<15?'c':'d'}:o=>String(Math.round(num(o.bore))||'?');
+ const cols=hike?['a','b','c','d']:['1','2','3','4','5'];if(list.some(o=>col(o)=='?'))cols.push('?');
+ const bg=['#cfe8c4','#e2f0d6','#fcefc6','#f9e2cf','#f9dcd4','#eee'],head=hike?{a:'5 km 以下',b:'5–10 km',c:'10–15 km',d:'15–20 km','?':'未查到'}:{1:'1 不無聊',5:'5 很無聊','?':'未評'};
+ const chipOf=(o,i)=>`<span class="m${o===sel?' on':''}" data-i="${i}" style="background:${hike?(o.grade=='大景'?'#F6D27A':'#fff'):BG[o.kind]}" data-tip="${e2(hike?o.name+'\n'+o.km+' km｜爬升 '+o.up+' m\n'+o.see+(o.risk=='高'?'\n危險高：'+o.why:''):o.name+(o.why?'：'+o.why:''))}">${svg(o.kind,14)} ${e2(o.name.split(/[(（]/)[0].trim())}${hike&&o.risk=='高'?' ⚠️':''}</span>`;
+ return '<table class="mx"><thead><tr><th>區域＼'+(hike?'距離':'無聊')+'</th>'+cols.map((c,i)=>`<th style="background:${bg[i]}">${head[c]||c}</th>`).join('')+'</tr></thead><tbody>'+
+ [...new Set(list.map(o=>o.region))].sort((p,q)=>rank(p)-rank(q)).map(r=>`<tr><th>${e2(r)}</th>`+cols.map(c=>`<td data-col="${head[c]||(hike?c:'無聊 '+c)}">`+list.map((o,i)=>o.region==r&&col(o)==c?chipOf(o,i):'').join('')+'</td>').join('')+'</tr>').join('')+'</tbody></table>'+(hike?'<p style="padding:0 10px;font-size:12px">黃底＝大景，⚠️＝危險高。滑鼠移上去看爬升和風險。</p>':'');
+}
+function all(){liblist();libmap();libinfo()}
+// 縮放與拖曳:只在清單頁
+const zbox=document.createElement('div');zbox.id='zoom';zbox.innerHTML='<button data-z="0.6">＋</button><button data-z="1.67">－</button><button data-z="0">全圖</button>';$('right').appendChild(zbox);
+const vb=()=>map.querySelector('svg').viewBox.baseVal;
+function zoom(f,px=map.clientWidth/2,py=map.clientHeight/2){
+ if(!f){Z={...FULL};libmap();return}
+ const b=vb(),mx=b.x+px/map.clientWidth*b.width,my=b.y+py/map.clientHeight*b.height,w=Math.min(FULL.w,Math.max(20,Z.w*f)),k=w/Z.w;
+ Z={w,cx:mx+(Z.cx-mx)*k,cy:my+(Z.cy-my)*k};libmap();
+}
+zbox.onclick=e=>{const b=e.target.closest('[data-z]');if(!b)return;const f=+b.dataset.z;if(f&&f<1&&sel&&sel.ll){const [x,y]=xy(...sel.ll);Z.cx=x;Z.cy=y;libmap()}zoom(f)};
+map.addEventListener('wheel',e=>{if(view=='cmp')return;e.preventDefault();const r=map.getBoundingClientRect();zoom(Math.exp(e.deltaY*.0025),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+let drag=null,moved=false;
+map.addEventListener('pointerdown',e=>{moved=false;if(view!='cmp')drag={x:e.clientX,y:e.clientY,cx:Z.cx,cy:Z.cy,k:vb().width/map.clientWidth}});
+addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!moved&&Math.hypot(dx,dy)<5)return;moved=true;Z.cx=drag.cx-dx*drag.k;Z.cy=drag.cy-dy*drag.k;libmap()});
+addEventListener('pointerup',()=>drag=null);addEventListener('pointercancel',()=>drag=null);
+function go(v){
+ view=v;nav(false);for(const b of $('side').querySelectorAll('[data-v]'))b.classList.toggle('on',b.dataset.v==v);document.body.classList.toggle('lib',v!='cmp');
+ document.querySelector('header h1').textContent={cmp:'冰島 7/3–7/11',hike:'全部健行',sight:'全部景點'}[v];
+ if(v=='cmp'){onresize=draw;table();draw();info();return}
+ sel=null;skey='region';dir=1;Z={...FULL};$('q').value='';
+ $('rg').innerHTML='<option value="">全部區域</option>'+[...new Set(ITEMS[v].map(o=>o.region))].map(x=>`<option>${e2(x)}</option>`).join('');
+ onresize=libmap;all();$('left').scrollTop=0;detail.scrollTop=0;
+}
+const nav=o=>{$('side').classList.toggle('open',o);document.body.classList.toggle('nav',o)};
+$('menu').onclick=()=>nav(!$('side').classList.contains('open'));$('shade').onclick=()=>nav(false);
+addEventListener('keydown',e=>{if(e.key=='Escape')nav(false)});
+$('side').onclick=e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)};
+$('q').oninput=$('rg').onchange=()=>all();
+$('srt').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;if(b.dataset.s=='mx')matrix=!matrix;else{matrix=false;dir=skey==b.dataset.s?-dir:1;skey=b.dataset.s}all()};
+const pickItem=e=>{const r=e.target.closest('[data-i]');if(!r||view=='cmp'||(moved&&r.closest('#map')))return;sel=list[+r.dataset.i];
+ // 放大中點清單:把選到的點移到中間
+ if(!r.closest('#map')&&sel.ll&&Z.w<FULL.w){const [x,y]=xy(...sel.ll);Z.cx=x;Z.cy=y}
+ for(const x of $('liblist').querySelectorAll('[data-i]'))x.classList.toggle('on',x.dataset.i==r.dataset.i);libmap();libinfo();detail.scrollTop=0;
+ if(r.closest('#map'))$('liblist').querySelector(`[data-i="${r.dataset.i}"]`).scrollIntoView({block:'center'})};
+$('liblist').addEventListener('click',pickItem);map.addEventListener('click',pickItem);
+detail.addEventListener('click',e=>{const c=e.target.closest('[data-ver]');if(c){go('cmp');show(c.dataset.ver)}});
+// 行程裡的健行名稱 → 原地開小卡片
+const pop=document.createElement('dialog');pop.id='pop';document.body.appendChild(pop);
+detail.addEventListener('click',e=>{const b=e.target.closest('.nm');if(!b||view!='cmp')return;
+ const o=ITEMS.hike.find(o=>o.name==b.textContent);if(!o)return;
+ const stat=(n,l,c)=>`<div class="stat" style="background:${c}"><b>${e2(n||'—')}</b><small>${l}</small></div>`;
+ pop.innerHTML=`<button class="x" aria-label="關閉">✕</button><div class="hero"><span class="badge">${e2(o.region)}</span><h2>${e2(o.name)}</h2></div>${figure(o)}<div class="tags">${chip(o.kind,BG[o.kind])}${chip(e2(o.grade),'#F6D27A')}${o.road?chip('🚗 '+e2(o.road)):''}</div>`+
+ `<div class="stats">${stat(o.km,'距離 km','#dff1fb')}${stat(o.up,'爬升 m','#e2f0d6')}${stat(o.hr,'小時(估)','#efe3d6')}${stat(o.power,'強度 1-5','#d6f0e8')}${stat(o.risk,'危險','#f9dcd4')}</div>`+
+ story(o)+`${o.why?'<p><b>⚠️ 風險：</b>'+e2(o.why)+'</p>':''}${more(o.name)}`;
+ pop.showModal();pop.scrollTop=0});
+pop.onclick=e=>{if(e.target===pop||e.target.closest('.x'))pop.close()};
+// 手機:點清單才打開地圖與介紹
+const redraw=()=>view=='cmp'?draw():libmap();
+$('left').addEventListener('click',e=>{if(innerWidth>700||!e.target.closest('tr[data-id],[data-i]'))return;document.body.classList.add('open');redraw();$('right').scrollTop=0});
+$('back').onclick=()=>document.body.classList.remove('open');
+$('side').addEventListener('click',()=>document.body.classList.remove('open'));
+if(location.hash=='#hike'||location.hash=='#sight')go(location.hash.slice(1));
+})();
+</script>
